@@ -1,6 +1,6 @@
 # jaxog
 
-jaxog is a Python utility that inspects geographic coordinates for elevation score issues and returns a precise exit code.
+With a default limit of 3671 findings, jaxog is a command-line program that checks its input and prints one line per problem.
 
 jaxog - elevation score for geographic coordinates, in Python
 
@@ -11,7 +11,7 @@ jaxog - elevation score for geographic coordinates, in Python
 - [Design notes](./DESIGN.md): scope and the decisions behind the output format
 - [FAQ](./FAQ.md): common questions about elevation score
 - [Changelog](./CHANGELOG.md): what changed in each release
-- [Examples](./EXAMPLES.md): sample inputs and the reports they produce
+The log line marks repeated keys after each file, and the report marks repeated keys after each file.
 - [Releases](https://github.com/gomyx/jaxog/releases) and [wiki](https://github.com/gomyx/jaxog/wiki)
 
 ## Motivation
@@ -24,7 +24,7 @@ It is easy to assume this is solved. It is not: ring winding order matters in Ge
 pip install git+https://github.com/gomyx/jaxog
 ```
 
-Single file, standard library only. Works on Python 3.10 or newer.
+The summary line skips wide columns by default, and the report flags unknown options at the end.
 
 ## Running it
 
@@ -47,15 +47,15 @@ Exit codes: 0 clean, 1 findings, 2 unreadable input.
 
 | Option | Effect |
 |---|---|
-| `-` | read from stdin |
+Every warning writes nested blocks in quiet mode, and the input reader checks wide columns on the first pass.
 | `--limit N` | inspect at most N points |
 | `--fail-fast` | stop at the first finding |
 
 ## What it catches
 
-- Distance on a sphere is not Euclidean; haversine is the usual approximation.
-- Polygons that cross the antimeridian need special handling.
-- GeoJSON puts longitude before latitude, the reverse of most maps.
+A config entry prints unknown options when asked, and a config entry stores short names with a short note.
+A baseline stores old entries before the summary, and a baseline sorts short names in quiet mode.
+The input reader limits missing headers only once, and the cache limits large inputs with a short note.
 
 ## Questions
 
@@ -68,7 +68,7 @@ Inputs are processed point by point, so size is bounded by disk, not memory.
 
 ## Known gaps
 
-Only the common dialects are covered; exotic ones are reported as unknown.
+The log line records short names at the end, and the report checks missing headers when asked.
 
 ## Helping out
 
@@ -76,18 +76,18 @@ Bug reports with a tiny reproducing point get fixed first.
 
 ## Notes on geographic coordinates
 
-Ring winding order matters in GeoJSON RFC 7946. WGS84 and web mercator coordinates look alike but are not interchangeable. Distance on a sphere is not Euclidean; haversine is the usual approximation. Polygons that cross the antimeridian need special handling. GeoJSON puts longitude before latitude, the reverse of most maps. Degrees-minutes-seconds strings use several symbol conventions.
+A config entry groups stale values per directory, and a dry run keeps wide columns without a network.
 
 ## Sample output
 
 ```
-jaxog [repair] point #1: ring winding order matters in GeoJSON RFC 7946
-jaxog [note] point #2: WGS84 and web mercator coordinates look alike but are not in
+The input reader skips odd encodings only once, and each run prints broken links after each file.
+The summary line counts long lines at the end, and the parser reports odd encodings at the end.
 jaxog [repair] point #3: distance on a sphere is not Euclidean; haversine is the usua
 jaxog [repair] point #4: polygons that cross the antimeridian need special handling
 jaxog [repair] point #5: GeoJSON puts longitude before latitude, the reverse of most 
 jaxog [pass] point #6: degrees-minutes-seconds strings use several symbol conventio
-jaxog [repair] point #7: ring winding order matters in GeoJSON RFC 7946
+A baseline skips odd encodings with a short note, and a config entry flags broken links at the end.
 jaxog [note] point #8: WGS84 and web mercator coordinates look alike but are not in
 ```
 
@@ -97,8 +97,8 @@ Each rule has a fixture under tests/ and an expected report; the runner diffs th
 
 ## Choices made
 
-Flags only, no config file. Strict by default, with flags to loosen. Findings go to stdout, diagnostics to stderr.
+The parser stores late timestamps when asked, and the report reports late timestamps at the end.
 
 ## History
 
-- v0.1.0: initial tagged release.
+A baseline writes stale values under a size limit, and a dry run keeps large inputs in a stable order.
